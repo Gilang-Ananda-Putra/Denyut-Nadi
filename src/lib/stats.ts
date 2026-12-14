@@ -50,3 +50,12 @@ export function endTime(s: SessionRow, durationS: number): string | null {
   if (!durationS) return null;
   return new Date(new Date(s.started_at).getTime() + durationS * 1000).toISOString();
 }
+
+/** Sesi berstatus 'recording' tetapi tidak ada data baru > STALE_S detik (aplikasi PC ditutup tanpa STOP).
+ *  Perkiraan data terakhir = started_at + (last_seq+1) detik (1 sampel/detik). Hanya tampilan; tidak mengubah DB. */
+export const STALE_RECORDING_S = 90;
+export function staleRecording(s: { status: string; started_at: string; last_seq: number }, nowMs = Date.now()): boolean {
+  if (s.status !== "recording") return false;
+  const lastMs = new Date(s.started_at).getTime() + (Math.max(s.last_seq, -1) + 1) * 1000;
+  return nowMs - lastMs > STALE_RECORDING_S * 1000;
+}

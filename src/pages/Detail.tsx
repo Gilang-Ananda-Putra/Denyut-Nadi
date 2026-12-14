@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import type { DataSource, Reading, SessionRow } from "../lib/types";
-import { computeStats, endTime, fmtDateTime, fmtDuration, isValid, sessionName } from "../lib/stats";
+import { computeStats, endTime, fmtDateTime, fmtDuration, isValid, sessionName, staleRecording } from "../lib/stats";
 import { downloadCsv } from "../lib/csv";
 import LineChart, { type Pt } from "../components/LineChart";
 import { Badge, Notice, Skeleton, Stat } from "../components/ui";
@@ -40,7 +40,7 @@ export default function Detail({ ds, id }: { ds: DataSource; id: string }) {
           <div className="muted small">{s.device_id} · ref <code>{s.client_ref}</code></div>
         </div>
         <div className="row">
-          <Badge tone={s.status === "completed" ? "ok" : s.status === "recording" ? "info" : "warn"}>{s.status === "completed" ? "Selesai" : s.status === "recording" ? "Merekam" : "Terputus"}</Badge>
+          <Badge tone={s.status === "completed" ? "ok" : s.status === "recording" && !staleRecording(s) ? "info" : "warn"}>{s.status === "completed" ? "Selesai" : s.status === "recording" && !staleRecording(s) ? "Merekam" : "Terputus"}</Badge>
           <button className="btn primary" disabled={!rows.length} onClick={() => downloadCsv(s, rows, sessionName(s))}>Download CSV</button>
         </div>
       </div>

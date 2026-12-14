@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { DataSource, SessionRow, Stats } from "../lib/types";
-import { computeStats, endTime, fmtDateTime, fmtDuration, sessionName } from "../lib/stats";
+import { computeStats, endTime, fmtDateTime, fmtDuration, sessionName, staleRecording } from "../lib/stats";
 import { downloadCsv } from "../lib/csv";
 import { deleteEnabled } from "../lib/supabase";
 import { Badge, Notice, Skeleton } from "../components/ui";
@@ -78,7 +78,7 @@ export default function History({ ds }: { ds: DataSource }) {
                   <h3>{sessionName(s)}</h3>
                   <div className="muted small">{s.device_id} · ref <code>{s.client_ref}</code></div>
                 </div>
-                <Badge tone={tone(s.status)}>{label(s.status)}</Badge>
+                <Badge tone={staleRecording(s) ? "warn" : tone(s.status)}>{staleRecording(s) ? "Terputus" : label(s.status)}</Badge>
               </header>
               <dl>
                 <div><dt>Mulai</dt><dd>{fmtDateTime(s.started_at)}{!s.time_synced && <span className="muted small"> (jam server)</span>}</dd></div>

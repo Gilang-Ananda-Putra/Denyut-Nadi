@@ -64,7 +64,7 @@ export default function Live({ ds }: { ds: DataSource }) {
         </div>
         <div className="hero-meta">
           <div className="row"><Badge tone={sensor.tone}>{sensor.text}</Badge><Badge tone={upload.tone}>{upload.text}</Badge></div>
-          <div className="muted small">Sesi: <strong>{sessionName(s)}</strong> · perangkat {s.device_id} · {recording ? "sedang merekam" : s.status}</div>
+          <div className="muted small">Sesi: <strong>{sessionName(s)}</strong> · perangkat {s.device_id} · {recording ? (stale ? "terputus (tidak ada data baru)" : "sedang merekam") : s.status}</div>
           <div className="muted small">Diperbarui dashboard: {fmtTime(at)} · data terakhir diterima server: {recvAgeS === null ? "-" : `${recvAgeS} dtk lalu`}</div>
         </div>
       </section>
