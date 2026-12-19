@@ -50,8 +50,8 @@ export default function Detail({ ds, id }: { ds: DataSource; id: string }) {
         <Stat label="Rata-rata" value={st.avg ? st.avg.toFixed(1) : "--"} unit="BPM" hint={`${st.validCount} dari ${st.total} titik valid`} />
         <Stat label="Tertinggi / Terendah" value={st.max ? `${st.max.toFixed(0)} / ${st.min?.toFixed(0)}` : "--"} unit="BPM" />
       </section>
-      {gaps > 0 && <Notice tone="warn" title={`${gaps} baris belum lengkap di cloud`}>ack_seq={s.last_seq}, baris tersimpan {rows.length}. ESP32 akan melengkapi dari CSV bila Wi-Fi tersedia.</Notice>}
-      {!rows.length ? <Notice title="Belum ada data BPM pada sesi ini">ESP32 belum mengunggah batch pertama.</Notice> : (
+      {gaps > 0 && <Notice tone="warn" title={`${gaps} baris belum lengkap di cloud`}>ack_seq={s.last_seq}, baris tersimpan {rows.length}. Aplikasi laptop mengulang pengiriman otomatis; CSV lengkap tetap ada di ESP32 setelah STOP.</Notice>}
+      {!rows.length ? <Notice title="Belum ada data BPM pada sesi ini">Belum ada batch yang terkirim dari laptop.</Notice> : (
         <>
           <section className="card">
             <h2>BPM sepanjang sesi</h2>

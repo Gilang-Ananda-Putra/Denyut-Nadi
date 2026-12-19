@@ -34,7 +34,7 @@ export default function Live({ ds }: { ds: DataSource }) {
 
   if (loading && !data) return <div className="stack"><Skeleton h={140} /><Skeleton h={260} /></div>;
   if (error && !data) return <Notice tone="bad" title="Tidak dapat mengambil data" action={<button className="btn" onClick={() => void reload()}>Coba lagi</button>}>{error}</Notice>;
-  if (!data || !data.s || !view) return <Notice title="Belum ada sesi pengukuran">Mulai rekaman dari ESP32 (tombol fisik) atau aplikasi localhost. Data muncul di sini setelah ESP32 mengunggah batch pertama.</Notice>;
+  if (!data || !data.s || !view) return <Notice title="Belum ada sesi pengukuran">Mulai rekaman dari tombol ESP32 atau aplikasi localhost di laptop. Data muncul di sini setelah batch pertama terkirim.</Notice>;
 
   const { rows, last, lastValid, st, recvAgeS, s } = view;
   const recording = s.status === "recording";
@@ -47,7 +47,7 @@ export default function Live({ ds }: { ds: DataSource }) {
     : stale ? { tone: "bad" as const, text: "Tidak ada kiriman baru" }
     : last.finger_present ? { tone: "ok" as const, text: "Jari terdeteksi" } : { tone: "warn" as const, text: "Jari tidak terdeteksi" };
   const upload = error ? { tone: "bad" as const, text: "Dashboard terputus dari Supabase" }
-    : stale ? { tone: "warn" as const, text: "Menunggu kiriman ESP32" }
+    : stale ? { tone: "warn" as const, text: "Menunggu kiriman dari laptop" }
     : recording ? { tone: "ok" as const, text: "Menerima data" } : { tone: "info" as const, text: s.status === "completed" ? "Selesai & lengkap" : "Terputus (interrupted)" };
 
   const win30 = rows.slice(-30);
@@ -87,7 +87,7 @@ export default function Live({ ds }: { ds: DataSource }) {
       </section>
 
       <Notice title="Catatan alur data">
-        ESP32 mengunggah per batch (±20–40 baris atau tiap ±30 dtk), sehingga tampilan tertinggal sekitar setengah menit dari kondisi sebenarnya.
+        Data dikirim aplikasi laptop ke Supabase per batch (sekitar tiap 1,5 detik) hanya saat merekam, dan dashboard membaca ulang tiap 3 detik, sehingga tampilan tertinggal sekitar 3 sampai 5 detik.
         Dashboard ini hanya memantau: Start/Stop rekaman dilakukan lewat tombol fisik ESP32 atau aplikasi localhost di laptop.
       </Notice>
     </div>

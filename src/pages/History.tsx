@@ -72,7 +72,7 @@ export default function History({ ds }: { ds: DataSource }) {
           const st = stats[s.id];
           const ready = st && st !== "err" ? st : null;
           return (
-            <article className="card hist" key={s.id}>
+            <article className={`card hist ${staleRecording(s) ? "interrupted" : s.status}`} key={s.id}>
               <header>
                 <div>
                   <h3>{sessionName(s)}</h3>
