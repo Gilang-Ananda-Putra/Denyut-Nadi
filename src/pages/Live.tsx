@@ -86,10 +86,6 @@ export default function Live({ ds }: { ds: DataSource }) {
         <p className="muted small">Titik terputus = jari tidak terdeteksi / BPM belum dihitung. Statistik hanya menghitung titik valid.</p>
       </section>
 
-      <Notice title="Catatan alur data">
-        Data dikirim aplikasi laptop ke Supabase per batch (sekitar tiap 1,5 detik) hanya saat merekam, dan dashboard membaca ulang tiap 3 detik, sehingga tampilan tertinggal sekitar 3 sampai 5 detik.
-        Dashboard ini hanya memantau: Start/Stop rekaman dilakukan lewat tombol fisik ESP32 atau aplikasi localhost di laptop.
-      </Notice>
     </div>
   );
 }

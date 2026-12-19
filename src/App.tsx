@@ -6,7 +6,7 @@ import Live from "./pages/Live";
 import History from "./pages/History";
 import Detail from "./pages/Detail";
 import Login from "./pages/Login";
-import { Notice } from "./components/ui";
+import { Badge, Notice } from "./components/ui";
 
 function useHash() {
   const [h, setH] = useState(location.hash || "#/");
@@ -50,10 +50,7 @@ export default function App() {
     body = <Live ds={ds} />;
   }
 
-  const [now, setNow] = useState(new Date());
-  useEffect(() => { const t = setInterval(() => setNow(new Date()), 1000); return () => clearInterval(t); }, []);
   const title = detailId ? "Detail Rekaman" : route.startsWith("/history") ? "Riwayat" : "HeartRate";
-  const conn = mock ? { tone: "warn", text: "Data contoh (mock)" } : session ? { tone: "ok", text: "Terhubung ke Supabase" } : { tone: "warn", text: "Belum masuk" };
 
   return (
     <div className="shell">
@@ -63,20 +60,17 @@ export default function App() {
           <a href="#/" className={route === "/" ? "on" : ""}>Dashboard</a>
           <a href="#/history" className={route.startsWith("/history") || detailId ? "on" : ""}>Riwayat</a>
         </nav>
-        <div className="side-foot">Alat belajar — bukan alat medis.<br />ESP32 → USB → laptop → Supabase → Vercel</div>
       </aside>
       <div className="content">
         <header className="topbar">
           <h1>{title}</h1>
           <div className="row">
-            <span className={`pill ${conn.tone}`}><span className="dot" />{conn.text}</span>
-            <div className="clock">{now.toLocaleDateString("id-ID", { weekday: "short", day: "numeric", month: "short", year: "numeric" })}<span>{now.toLocaleTimeString("id-ID")}</span></div>
+            {mock && <Badge tone="warn">DATA CONTOH (MOCK)</Badge>}
             {!mock && session && <button className="btn small" onClick={() => void supabase?.auth.signOut()}>Keluar</button>}
           </div>
         </header>
-        {mock && <div className="notice warn" style={{ marginBottom: 16 }}><div><strong>Mode data contoh</strong><p>Grafik dibangkitkan di browser, BUKAN dari ESP32 atau Supabase.</p></div></div>}
+        {mock && <div className="mockbar">Mode data contoh: grafik dibangkitkan di browser, BUKAN dari ESP32 atau Supabase.</div>}
         <main className="page">{body}</main>
-        <footer className="foot muted small">Dashboard hanya memantau; rekaman dimulai dan dihentikan dari tombol ESP32 atau aplikasi localhost di laptop.</footer>
       </div>
     </div>
   );
