@@ -9,7 +9,7 @@ const LIMIT = 50;
 const tone = (s: SessionRow["status"]) => (s === "completed" ? "ok" : s === "recording" ? "info" : "warn");
 const label = (s: SessionRow["status"]) => (s === "completed" ? "Selesai" : s === "recording" ? "Merekam" : "Terputus");
 
-export default function History({ ds }: { ds: DataSource }) {
+export default function History({ ds, isAdmin }: { ds: DataSource; isAdmin: boolean }) {
   const [sessions, setSessions] = useState<SessionRow[] | null>(null);
   const [stats, setStats] = useState<Record<string, Stats | "err">>({});
   const [error, setError] = useState<string | null>(null);
@@ -66,7 +66,7 @@ export default function History({ ds }: { ds: DataSource }) {
   return (
     <div className="stack">
       {msg && <Notice title={msg} action={<button className="btn" onClick={() => setMsg(null)}>Tutup</button>} />}
-      {!deleteEnabled && <Notice title="Tombol Hapus dinonaktifkan">Menghapus sesi membutuhkan perubahan database (hak hapus + fungsi) yang belum disetujui. Lihat docs/USULAN_MIGRASI_D2.sql.</Notice>}
+      {isAdmin && !deleteEnabled && <Notice title="Tombol Hapus dinonaktifkan">Menghapus sesi membutuhkan perubahan database (hak hapus + fungsi) yang belum disetujui. Lihat docs/USULAN_MIGRASI_D2.sql.</Notice>}
       <div className="hist-list">
         {sessions.map((s) => {
           const st = stats[s.id];
@@ -91,7 +91,7 @@ export default function History({ ds }: { ds: DataSource }) {
               <footer>
                 <a className="btn primary" href={`#/session/${s.id}`}>Lihat Detail</a>
                 <button className="btn" disabled={busyId === s.id} onClick={() => void download(s)}>{busyId === s.id ? "Menyiapkan…" : "Download CSV"}</button>
-                <button className="btn danger" disabled={!deleteEnabled || busyId === s.id} title={deleteEnabled ? "Hapus sesi" : "Dinonaktifkan: menunggu persetujuan migrasi DB"} onClick={() => setToDelete(s)}>Hapus</button>
+                {isAdmin && <button className="btn danger" disabled={!deleteEnabled || busyId === s.id} title={deleteEnabled ? "Hapus sesi" : "Dinonaktifkan: menunggu persetujuan migrasi DB"} onClick={() => setToDelete(s)}>Hapus</button>}
               </footer>
             </article>
           );

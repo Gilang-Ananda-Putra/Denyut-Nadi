@@ -45,7 +45,7 @@ export default function App() {
   } else if (detailId) {
     body = <Detail ds={ds} id={detailId} />;
   } else if (route.startsWith("/history")) {
-    body = <History ds={ds} />;
+    body = <History ds={ds} isAdmin={mock || session?.user.email === "kelompok2@gmail.com"} />;
   } else {
     body = <Live ds={ds} />;
   }
